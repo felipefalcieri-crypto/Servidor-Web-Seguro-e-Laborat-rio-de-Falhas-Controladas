@@ -1,6 +1,6 @@
 # Falha 6 — Nonce reutilizado no AEAD
 
-- **Data / hora início:** 2026-12-11 13:52
+- **Data / hora início:** 2026-12-11
 - **Autor(es):** Felipe Macedo
 - **Máquina:** Felipe — Windows 11 + WSL 2 (Ubuntu), Docker Desktop
 - **Ficha:** 07 — loja.mercado-cedro.lab
