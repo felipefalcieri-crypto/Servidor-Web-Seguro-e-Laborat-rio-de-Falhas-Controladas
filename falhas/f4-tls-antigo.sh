@@ -32,7 +32,7 @@ CLI_CIPHERS='ALL:@SECLEVEL=0'
   for c in ECDHE-RSA-AES128-SHA ECDHE-RSA-AES256-SHA ECDHE-RSA-AES128-SHA256 AES128-SHA AES256-SHA; do
     r=$(echo | timeout 10 openssl s_client -connect "$DOMINIO:443" -servername "$DOMINIO" -tls1_2 \
         -cipher "$c:@SECLEVEL=0" 2>&1 | sed -n 's/.*Cipher is \([^ ]*\).*/\1/p' | head -1 || true)
-    [ -n "$r" ] && [ "$r" != "0000" ] && echo "  $c: aceita" || echo "  $c: recusada"
+    [ -n "$r" ] && [ "$r" != "0000" ] && [ "$r" != "(NONE)" ] && echo "  $c: aceita" || echo "  $c: recusada"
   done
 } | tee "$REL"
 
