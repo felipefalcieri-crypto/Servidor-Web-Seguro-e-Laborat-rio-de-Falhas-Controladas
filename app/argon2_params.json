@@ -1,6 +1,15 @@
 {
-  "time_cost": 3,
+  "time_cost": 7,
   "memory_cost": 131072,
   "parallelism": 2,
-  "observacao": "valor inicial; substitua rodando app/benchmark_argon2.py (etapa 6)"
+  "mediana_ms": 353.3,
+  "medido_em": "2026-12-11T12:41:58",
+  "hardware": {
+    "so": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "nucleos_logicos": 12,
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "ram_gib": 7.6,
+    "argon2_cffi": "25.1.0"
+  }
 }
