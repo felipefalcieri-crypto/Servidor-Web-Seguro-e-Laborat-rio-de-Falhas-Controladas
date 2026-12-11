@@ -47,7 +47,14 @@ t=7 m=128 MiB p=2: mediana 347.0 ms (média 353.8 ± 40.9)
 ### Formato do hash armazenado e efeito do sal
 
 ```
-(cole aqui a saída dos dois últimos comandos)
+$ ... select nome,hash from usuarios
+ana $argon2id$v=19$m=131072,t=7,p=2$Z9d45kiGQI8vDYyZT5tctg$YUpfCq2cOY7FuPIqRo6hpe4JzT4kTZzAhvQ+TFs2hG0
+
+$ ... p.hash('mesma-senha-123') duas vezes
+$argon2id$v=19$m=131072,t=7,p=2$E4+JocC2KcSKHuqz2rdm/A$fq9gME6E+ZdBDZXQN7443wiJ7UVcHHqwztuVOg2CL2w
+$argon2id$v=19$m=131072,t=7,p=2$pB1Bdj+/o5cIM3L8/N7ZBA$BVzCFCHTTO36YF6vJGFBgXw6Ycr7PAytzIRjLy9tl5U
+
+Formato: $argon2id$v=19$m=<memória KiB>,t=<iterações>,p=<threads>$<sal base64, 16 bytes>$<hash base64, 32 bytes>
 ```
 
 ## Conclusão
