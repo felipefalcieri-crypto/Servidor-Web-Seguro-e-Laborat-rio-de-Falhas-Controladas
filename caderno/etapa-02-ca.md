@@ -1,6 +1,6 @@
 # Etapa 2 — CA raiz e intermediária
 
-- **Data / hora início:** 2026-12-11 11:58
+- **Data / hora início:** 2026-12-11
 - **Autor(es):** Felipe Macedo
 - **Máquina:** Felipe — Windows 11 + WSL 2 (Ubuntu)
 - **Ficha:** 07 — loja.mercado-cedro.lab

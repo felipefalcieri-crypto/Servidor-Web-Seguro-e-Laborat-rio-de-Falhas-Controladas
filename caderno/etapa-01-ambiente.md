@@ -1,6 +1,6 @@
 # Etapa 1 — Ambiente e ficha
 
-- **Data / hora início:** 2026-12-11 11:16
+- **Data / hora início:** 2026-12-11
 - **Autor(es):** Felipe Macedo
 - **Máquina:** Felipe — Windows 11 + WSL 2 (Ubuntu), Docker Desktop
 - **Ficha:** 07 — loja.mercado-cedro.lab

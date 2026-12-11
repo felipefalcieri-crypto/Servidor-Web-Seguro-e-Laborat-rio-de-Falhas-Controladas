@@ -1,6 +1,6 @@
 # Etapa 4 — CRL
 
-- **Data / hora início:** 2026-12-11 12:10
+- **Data / hora início:** 2026-12-11
 - **Autor(es):** Felipe Macedo
 - **Máquina:** Felipe (Windows + WSL Ubuntu)
 
