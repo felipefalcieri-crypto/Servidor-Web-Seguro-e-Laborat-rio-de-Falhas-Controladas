@@ -1,0 +1,34 @@
+# Nunca versionar chaves, senhas, PKCS#12, CRL de trabalho ou bancos
+*.key
+*.key.pem
+*.p12
+*.pfx
+*.csr.pem
+**/private/
+segredos/
+*.env.local
+app.env
+
+# Estado das CAs (índice, seriais, certificados emitidos)
+ca/raiz/
+ca/intermediaria/
+ca/emitidos/
+cliente/admin/
+cliente/*/
+
+# Material instalado no servidor (cópias)
+servidor/tls/
+servidor/crl/
+
+# Saídas das falhas
+falhas/saida/
+
+# App
+app/dados/
+__pycache__/
+*.pyc
+.venv/
+*.db
+*.pcap
+ca/publicar/
+falhas/testssl.sh

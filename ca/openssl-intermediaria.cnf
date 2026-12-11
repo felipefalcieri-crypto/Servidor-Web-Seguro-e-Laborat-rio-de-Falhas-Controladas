@@ -1,0 +1,69 @@
+# CA intermediária — Ficha 07 (RSA 3072, SHA-256)
+[ ca ]
+default_ca = CA_int
+
+[ CA_int ]
+dir               = ./intermediaria
+certs             = $dir/certs
+crl_dir           = $dir/crl
+new_certs_dir     = $dir/newcerts
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+private_key       = $dir/private/intermediaria.key.pem
+certificate       = $dir/certs/intermediaria.cert.pem
+default_md        = sha256
+default_days      = 60
+# CRL válida por 7 dias, regenerada diariamente (ver RELATORIO.md)
+default_crl_days  = 7
+policy            = politica_livre
+unique_subject    = no
+copy_extensions   = none
+preserve          = no
+email_in_dn       = no
+
+[ politica_livre ]
+countryName            = optional
+organizationName       = optional
+organizationalUnitName = optional
+commonName             = supplied
+
+[ req ]
+default_bits       = 3072
+distinguished_name = dn_int
+string_mask        = utf8only
+default_md         = sha256
+prompt             = no
+
+[ dn_int ]
+C  = BR
+O  = Mercado Cedro LAB
+OU = Seguranca de Dados - Ficha 07
+CN = Mercado Cedro Intermediaria LAB
+
+[ v3_servidor ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth
+subjectAltName         = $ENV::SANS
+crlDistributionPoints  = URI:$ENV::CRL_BASE/intermediaria.crl
+
+[ v3_cliente ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = clientAuth
+crlDistributionPoints  = URI:$ENV::CRL_BASE/intermediaria.crl
+
+# FALHA 2: permite que a intermediária "ruim" assine outra CA
+[ v3_subca ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+basicConstraints       = critical, CA:TRUE
+keyUsage               = critical, keyCertSign, cRLSign
+
+[ crl_ext ]
+authorityKeyIdentifier = keyid:always

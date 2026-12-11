@@ -1,0 +1,6 @@
+{
+  "time_cost": 3,
+  "memory_cost": 131072,
+  "parallelism": 2,
+  "observacao": "valor inicial; substitua rodando app/benchmark_argon2.py (etapa 6)"
+}

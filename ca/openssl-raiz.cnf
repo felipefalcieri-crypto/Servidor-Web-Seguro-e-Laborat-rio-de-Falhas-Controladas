@@ -1,0 +1,64 @@
+# CA raiz — Ficha 07 (RSA 3072, SHA-256)
+[ ca ]
+default_ca = CA_raiz
+
+[ CA_raiz ]
+dir               = ./raiz
+certs             = $dir/certs
+crl_dir           = $dir/crl
+new_certs_dir     = $dir/newcerts
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+private_key       = $dir/private/raiz.key.pem
+certificate       = $dir/certs/raiz.cert.pem
+default_md        = sha256
+default_days      = 1825
+# A raiz só assina a intermediária; sua CRL muda raramente.
+default_crl_days  = 180
+policy            = politica_livre
+unique_subject    = no
+copy_extensions   = none
+preserve          = no
+email_in_dn       = no
+
+[ politica_livre ]
+countryName            = optional
+organizationName       = optional
+organizationalUnitName = optional
+commonName             = supplied
+
+[ req ]
+default_bits       = 3072
+distinguished_name = dn_raiz
+string_mask        = utf8only
+default_md         = sha256
+prompt             = no
+
+[ dn_raiz ]
+C  = BR
+O  = Mercado Cedro LAB
+OU = Seguranca de Dados - Ficha 07
+CN = Mercado Cedro Raiz LAB
+
+[ v3_raiz ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+basicConstraints       = critical, CA:TRUE
+keyUsage               = critical, keyCertSign, cRLSign
+
+[ v3_intermediaria ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+basicConstraints       = critical, CA:TRUE, pathlen:0
+keyUsage               = critical, keyCertSign, cRLSign
+crlDistributionPoints  = URI:$ENV::CRL_BASE/raiz.crl
+
+# FALHA 2: intermediária sem pathLen e sem keyUsage
+[ v3_intermediaria_ruim ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+basicConstraints       = CA:TRUE
+
+[ crl_ext ]
+authorityKeyIdentifier = keyid:always

@@ -1,0 +1,32 @@
+# Ficha 07 — subir com: docker compose up -d --build
+# TLS_DIR permite trocar o certificado nas falhas 1 e 2 sem editar este arquivo:
+#   TLS_DIR=../falhas/saida/f1-expirado/tls docker compose up -d --force-recreate nginx
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ${NGINX_CONF:-./nginx/nginx.conf}:/etc/nginx/nginx.conf:ro
+      - ${TLS_DIR:-./tls}:/etc/nginx/tls:ro
+      - ./crl:/srv/crl:ro
+    depends_on: [app]
+    restart: unless-stopped
+
+  app:
+    build: ../app
+    env_file: ./segredos/app.env
+    environment:
+      FALHA_NONCE_FIXO: ${FALHA_NONCE_FIXO:-0}
+      FALHA_COOKIE_INSEGURO: ${FALHA_COOKIE_INSEGURO:-0}
+      FALHA_TOKEN_SEM_HMAC: ${FALHA_TOKEN_SEM_HMAC:-0}
+    volumes:
+      - app-dados:/dados
+    expose: ["5000"]
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+
+volumes:
+  app-dados:
